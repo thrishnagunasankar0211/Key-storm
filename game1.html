@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Game1</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url(images/images\ \(2\).jpg);
+            font-family: Arial, sans-serif;
+            background-size: cover;
+
+        }
+
+        .game-container {
+            background: linear-gradient(to bottom, #ff00cc, #ff6600);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            width: 400px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            background: #222;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .stats {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        #word {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            border-radius: 20px;
+            border: none;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #222;
+            color: white;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <h2>Typing Speed Test</h2>
+        <div class="stats">
+            Score: <span id="score">0</span>
+        </div>
+        <div id="word">Press Start</div>
+        <input type="text" id="input" placeholder="Type the word" disabled />
+        <br>
+        <button class="btn" id="startBtn">Start Game</button>
+    </div>
+
+    <script>
+        const words = [
+            "laptop", "keyboard", "javascript", "coding", "school",
+            "orange", "programming", "speed", "mouse", "internet",
+            "developer", "python", "gaming", "challenge", "screen"
+        ];
+
+        const wordEl = document.getElementById("word");
+        const inputEl = document.getElementById("input");
+        const scoreEl = document.getElementById("score");
+        const startBtn = document.getElementById("startBtn");
+
+        let score = 0;
+        let currentWord = "";
+
+        function randomWord() {
+            return words[Math.floor(Math.random() * words.length)];
+        }
+
+        function nextWord() {
+            currentWord = randomWord();
+            wordEl.textContent = currentWord;
+            inputEl.value = "";
+        }
+
+        function startGame() {
+            score = 0;
+            scoreEl.textContent = score;
+            inputEl.disabled = false;
+            inputEl.focus();
+            startBtn.style.display = "none";
+            nextWord();
+        }
+
+        function endGame() {
+            wordEl.textContent = "Game Over! Final Score: " + score;
+            inputEl.disabled = true;
+            startBtn.style.display = "inline-block";
+            startBtn.textContent = "Play Again";
+        }
+
+        inputEl.addEventListener("input", () => {
+            if (inputEl.value.trim().toLowerCase() === currentWord.toLowerCase()) {
+                score++;
+                scoreEl.textContent = score;
+                nextWord();
+            }
+        });
+
+        startBtn.addEventListener("click", startGame);
+    </script>
+</body>
+
+</html>

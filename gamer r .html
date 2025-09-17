@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gameroom</title>
+    <style>
+        .header {
+            background-color: #0aeeee;
+            width: full;
+            height: 90px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 38px;
+            list-style: none;
+            margin: 2;
+            padding-right: 10px;
+        }
+
+        .nav li a {
+            font-size: x-large;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bolder;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav li a:hover {
+            background-color: rgb(241, 102, 3);
+            border-radius: 4px;
+            box-sizing: border-box;
+            padding: 4px 8px;
+            color: white;
+        }
+
+        .logo {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: white;
+            font-size: xx-large;
+            font-weight: bolder;
+            text-align: center;
+            margin-left: 5px;
+
+        }
+
+        .log {
+            padding-right: 600px;
+            margin-top: 0%;
+        }
+
+        .bg {
+            background-color: #06aaaa;
+            padding: 6px;
+            border-radius: 5px;
+            padding-right: 20px;
+            width: 25pxpx;
+            height: 60px;
+            margin-top: 0%;
+            margin-right: 6px;
+        }
+
+        .div {
+            background: transparent;
+            backdrop-filter: blur(10px);
+            height: 300px;
+            width: 300px;
+            border: 1px solid gray;
+            border-radius: 8px;
+            align-items: center;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+        }
+
+        body {
+            background-image: url(images/gameroom.png);
+            background-size: cover;
+            box-shadow: 0cqw;
+            background-blend-mode: darken;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            margin: bottom 0;
+
+        }
+
+        .h1 {
+            text-align: center;
+            color: white;
+            font-weight: bolder;
+            font-size: xx-large;
+            background-color: rgb(10, 238, 150);
+            border-radius: 3px;
+            border: 2px solid rgb(45, 44, 46);
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            font-weight: bolder;
+            font-size: x-larger;
+            background-color: rgb(49, 6, 204);
+            border-radius: 5px;
+            box-sizing: border-box;
+            border-color: azure;
+            border: 3px solid white;
+        }
+
+        .l1 {
+            color: white;
+            text-decoration: none;
+            font-weight: bolder;
+
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+
+        <nav class="nav">
+            <h1 class="logo">type nova..</h1>
+            <img src="images/images10.png" width="80px" height="70px" class="log">
+            <div class="bg">
+                <nav class="nav lia">
+                    <ul>
+                        <li> <a href="index.html">Home</a></li>
+
+                        <li><a href="">about</a></li>
+
+                        <li><a href="">setting</a></li>
+
+                        <li><a href="">help</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </nav>
+    </header>
+    <div class="div">
+        <h1 class="h1"> Select Difficulty</h1>
+        <hr>
+        <h2><a href="game1.html" class="l1">Easy</a></h2>
+        <h2><a href="game2.html" class="l1">Medium</a></h2>
+        <h2><a href="game3.html" class="l1">Hard</a></h2>
+        <h2><a href="game4.html" class="l1">Brutal</a></h2>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms and Conditions</title>
+</head>
+<head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            background-image: url(images/reduced_height_image.png);
+            background-size: cover;
+            box-shadow: 0cqw;
+            background-blend-mode: darken;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            margin: bottom 0;
+        }
+
+        .container {
+            position: absolute;
+            top: 20%;
+            height: 90%;
+            display: flex;
+            justify-content: center;
+            padding-left: 500px;
+            align-items: center;
+        }
+
+        .circle {
+            position: absolute;
+            background: transparent;
+            width: calc(var(--i) * 2.5vmin);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 3px solid rgb(0, 255, 13);
+            transform-style: preserve-3d;
+            transform: rotateX(70deg) translateZ(50px);
+            animation: animate 3s ease-in-out calc(var(--i) * 0.08s) infinite;
+            box-shadow: 0 0 15px rgb(124, 124, 124),
+                inset 0 0 15px rgb(124, 124, 124);
+        }
+
+        @keyframes animate {
+
+            0%,
+            100% {
+                transform: rotateX(70deg) translateZ(50px) translateY(0);
+                filter: hue-rotate(0);
+            }
+
+            50% {
+                transform: rotateX(70deg) translateZ(50px) translateY(-50vmin);
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        .div {
+            background: transparent;
+            backdrop-filter: blur(10px);
+            height: 400px;
+            width: 400px;
+            border: 1px solid gray;
+            border-radius: 8px;
+            align-items: center;
+            transform: translateX(-30%);
+            padding: 10px 20px;
+            position: absolute;
+            bottom: 100px;
+            right: 60%;
+            padding-right: 50px;
+            padding-bottom: 100px;
+            color: white;
+            
+        }
+        .div h1{
+            color: white;
+            background-color: rgb(69, 160, 235);
+            text-align: center;
+        }
+        .div h2{
+            color: rgb(219, 218, 218);
+            text-decoration: underline wheat;
+        }
+     
+
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 90px;
+            background-color: #0aeeee;
+            margin-top: 0%;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 38px;
+            list-style: none;
+            margin: 0;
+            padding-right: 10px;
+            text-align: center;
+            justify-content: center;
+            padding: 0;
+               }
+
+        .nav li a {
+            font-size: x-large;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bolder;
+            text-decoration: none;
+            transition: 0.3s;
+            justify-content: center;
+            text-align: center;
+        }
+
+
+        .nav li a:hover {
+            background-color: rgb(241, 102, 3);
+            border-radius: 4px;
+            padding: 4px 8px;
+            color: white;
+        }
+
+        .logo {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: #ffffff;
+            font-size: xx-large;
+            font-weight: bolder;
+            margin: 0;
+            padding-left: 2px;
+            line-height: 90px;
+            margin-left: 5px;
+
+        }
+
+        .log {
+            height: 70px;
+            width: auto;
+            margin-left: -30px;
+            padding: -20px;
+            padding-right: 620px;
+        }
+
+        .bg {
+            background-color: #06aaaa;
+            padding: 6.5px;
+            border-radius: 5px;
+            padding-right: 20px;
+            width: 25pxpx;
+            height: 60px;
+            margin-top: 0%;
+            margin-right: 6px;
+            text-align: center;
+            margin: 0 20px;
+            margin-top: 0 20px;
+        }
+        .div button a{
+            color: rgb(243, 249, 252);
+            text-decoration: none;
+            background-color: rgb(7, 17, 161);
+            border: 1px solid white;
+            width: 90px;
+            height: 40px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <h2 class="logo">type nova..</h2>
+            <img src="images/images10.png" width="80px" height="70px" class="log">
+            <div class="bg">
+                <nav class="nav lia">
+                    <ul>
+                        <li> <a href="index.html">Home</a></li>
+
+                        <li><a href="">about</a></li>
+
+                        <li><a href="">setting</a></li>
+
+                        <li><a href="">help</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="circle" style="--i:0;"></div>
+        <div class="circle" style="--i:1;"></div>
+        <div class="circle" style="--i:2;"></div>
+        <div class="circle" style="--i:3;"></div>
+        <div class="circle" style="--i:4;"></div>
+        <div class="circle" style="--i:5;"></div>
+        <div class="circle" style="--i:6;"></div>
+        <div class="circle" style="--i:7;"></div>
+        <div class="circle" style="--i:8;"></div>
+        <div class="circle" style="--i:9;"></div>
+        <div class="circle" style="--i:10;"></div>
+        <div class="circle" style="--i:11;"></div>
+        <div class="circle" style="--i:12;"></div>
+        <div class="circle" style="--i:13;"></div>
+        <div class="circle" style="--i:14;"></div>
+        <div class="circle" style="--i:15;"></div>
+        <div class="circle" style="--i:16;"></div>
+        <div class="circle" style="--i:17;"></div>
+        <div class="circle" style="--i:18;"></div>
+        <div class="circle" style="--i:19;"></div>
+        <div class="circle" style="--i:20;"></div>
+    </div>
+    <div class="div">
+        <h1>Welcome</h1>
+        
+        <h2>Terms and Conditions – Typing Game</h2>
+        <br>
+        <p>Welcome to our Typing Game (“Game”).  you agree to the following Terms and
+            Conditions.
+            Please read them carefully before playing.</p>
+            <br>
+        <ol>
+            <li>
+                <bold>Play Fair –</bold> Do not use cheats, bots, or hacks to get higher scores.
+            </li>
+            <li>
+                <bold>Personal Use Only –</bold> The game is for learning and fun, not for commercial purposes.
+            </li>
+            <li>
+                <bold>Respect Privacy –</bold> We don’t ask for personal data; don’t share sensitive information.
+            </li>
+            <li>
+                <bold>Game “As Is” –</bold>We are not responsible for errors, interruptions, or data loss while playing.
+            </li>
+        </ol>
+        <br>
+        <button><a href="gamer r .html">Agree&continue</a></button>
+        <script>
+            var title = document.querySelector("h1");
+            function user_details() {
+                var name = prompt("please enter your username");
+                localStorage.setItem("username", name);
+                title.textContent = "Welcome " + name;
+            }
+            if (!localStorage.getItem("username"));
+            {
+                user_details();
+            }
+            if (localStorage.getItem("username")) {
+                var name = localStorage.getItem("username");
+                title.textContent = "Welcome " + name;
+
+            }
+
+        </script>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Poem Typing Game</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 30px; }
+    #poemList { margin-bottom: 20px; }
+    #textDisplay { font-size: 22px; margin: 20px auto; width: 70%; line-height: 1.5; min-height: 80px; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+    #inputBox { width: 70%; padding: 12px; font-size: 18px; }
+    #stats { margin-top: 20px; font-size: 18px; }
+    #result { margin-top: 25px; font-size: 18px; font-weight: bold; }
+    span { padding: 2px; white-space: pre; }
+    button { margin: 8px; padding: 8px 14px; font-size: 15px; cursor: pointer; }
+    textarea { width: 70%; height: 120px; margin-top: 15px; font-size: 16px; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>📖 Poem Typing Game</h1>
+
+  <!-- Poem Selection -->
+  <div id="poemList">
+    <button onclick="selectPoem(0)">Poem 1: Roses</button>
+    <button onclick="selectPoem(1)">Poem 2: Twinkle</button>
+    <br><br>
+    <h3>✨ Or Paste Your Own Text</h3>
+    <textarea id="customInput" placeholder="Paste your custom poem or paragraph here..."></textarea><br>
+    <button onclick="startCustomGame()">Start Custom Game</button>
+  </div>
+
+  <!-- Game Area -->
+  <div id="textDisplay"></div>
+  <input type="text" id="inputBox" placeholder="Start typing..." disabled />
+  <div id="stats">⏳ Time Left (per line): <span id="time">60</span>s | ⚡ WPM: <span id="wpm">0</span></div>
+
+  <!-- Result -->
+  <div id="result"></div>
+
+  <script>
+    const poems = [
+      {
+        title: "Roses",
+        lines: [
+          "Roses are red,",
+          "Violets are blue,",
+          "Sugar is sweet,",
+          "And so are you."
+        ]
+      },
+      {
+        title: "Twinkle",
+        lines: [
+          "Twinkle, twinkle, little star,",
+          "How I wonder what you are,",
+          "Up above the world so high,",
+          "Like a diamond in the sky."
+        ]
+      }
+    ];
+
+    const textDisplay = document.getElementById("textDisplay");
+    const inputBox = document.getElementById("inputBox");
+    const timeDisplay = document.getElementById("time");
+    const wpmDisplay = document.getElementById("wpm");
+    const resultDiv = document.getElementById("result");
+    const poemList = document.getElementById("poemList");
+    const customInput = document.getElementById("customInput");
+
+    const LINE_TIME = 60;
+    let timer = LINE_TIME;
+    let interval = null;
+    let totalStartTime = null;
+    let currentPoemIndex = null;
+    let currentPoemLines = [];
+    let lineIndex = 0;
+    let typedWords = 0;
+
+    function selectPoem(index) {
+      currentPoemIndex = index;
+      currentPoemLines = poems[index].lines;
+      startGame();
+    }
+
+    function startCustomGame() {
+  const text = customInput.value.trim();
+  if (!text) {
+    alert("Please paste some text first!");
+    return;
+  }
+  currentPoemIndex = "custom"; // mark as custom
+
+  //  Split into sentences/lines
+  currentPoemLines = text
+    .split(/[\n\.!?]+/)     // split by new lines or punctuation
+    .map(line => line.trim())
+    .filter(line => line.length > 0);
+
+  startGame();
+}
+
+
+    function startGame() {
+      clearInterval(interval);
+      lineIndex = 0;
+      typedWords = 0;
+      timer = LINE_TIME;
+      inputBox.value = "";
+      inputBox.disabled = false;
+      inputBox.focus();
+      totalStartTime = Date.now();
+      wpmDisplay.textContent = "0";
+      resultDiv.innerHTML = "";
+
+      showLine();
+      poemList.style.display = "none";
+    }
+
+    function startLineTimer() {
+      clearInterval(interval);
+      timer = LINE_TIME;
+      timeDisplay.textContent = timer;
+      interval = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+      timer--;
+      timeDisplay.textContent = timer;
+      if (timer <= 0) {
+        endGame(false);
+      }
+    }
+
+    function showLine() {
+      if (lineIndex < currentPoemLines.length) {
+        const line = currentPoemLines[lineIndex];
+        textDisplay.innerHTML = line.split("").map(ch => `<span>${ch === " " ? "\u00A0" : ch}</span>`).join("");
+        inputBox.value = "";
+        startLineTimer();
+      } else {
+        endGame(true);
+      }
+    }
+
+    inputBox.addEventListener("input", () => {
+      if (!currentPoemLines || lineIndex >= currentPoemLines.length) return;
+
+      const spans = textDisplay.querySelectorAll("span");
+      const typedValue = inputBox.value;
+
+      spans.forEach((span, i) => {
+        const char = typedValue[i];
+        if (char == null) {
+          span.classList.remove("correct", "incorrect");
+        } else if (char === span.textContent) {
+          span.classList.add("correct");
+          span.classList.remove("incorrect");
+        } else {
+          span.classList.add("incorrect");
+          span.classList.remove("correct");
+        }
+      });
+
+      if (typedValue === currentPoemLines[lineIndex]) {
+        const wordsCount = currentPoemLines[lineIndex].trim().split(/\s+/).length;
+        typedWords += wordsCount;
+        lineIndex++;
+        clearInterval(interval);
+        setTimeout(showLine, 300);
+      }
+    });
+
+    function calculateWPM() {
+      if (!totalStartTime) return 0;
+      const elapsedMinutes = (Date.now() - totalStartTime) / 1000 / 60;
+      if (elapsedMinutes <= 0) return 0;
+      return Math.round(typedWords / elapsedMinutes);
+    }
+
+    function endGame(completed) {
+  clearInterval(interval);
+  inputBox.disabled = true;
+  const totalSeconds = totalStartTime ? ((Date.now() - totalStartTime) / 1000).toFixed(1) : "0.0";
+  const wpm = calculateWPM();
+  wpmDisplay.textContent = wpm;
+
+  // ✅ Count total words typed
+  const totalWords = typedWords;
+
+  if (completed) {
+    resultDiv.innerHTML = `
+      ✅ You finished the text! <br>
+      ⏰ Total time taken: <b>${totalSeconds}s</b><br>
+      📖 Words Typed: <b>${totalWords}</b><br>
+      ⚡ WPM: <b>${wpm}</b><br>
+      <button onclick="restartSamePoem()">🔁 Restart</button>
+      <button onclick="goBack()">⬅ Go Back</button>
+    `;
+  } else {
+    resultDiv.innerHTML = `
+      ⏳ Time's up on this line! <br>
+      ⏰ Time elapsed: <b>${totalSeconds}s</b><br>
+      📖 Words Typed: <b>${totalWords}</b><br>
+      ⚡ WPM so far: <b>${wpm}</b><br>
+      <button onclick="restartSamePoem()">🔁 Try Again</button>
+      <button onclick="goBack()">⬅ Go Back</button>
+    `;
+  }
+}
+
+    function goBack() {
+      clearInterval(interval);
+      textDisplay.innerHTML = "";
+      inputBox.value = "";
+      inputBox.disabled = true;
+      timeDisplay.textContent = LINE_TIME;
+      wpmDisplay.textContent = "0";
+      resultDiv.innerHTML = "";
+      poemList.style.display = "block";
+      currentPoemLines = [];
+      currentPoemIndex = null;
+      lineIndex = 0;
+      typedWords = 0;
+      totalStartTime = null;
+    }
+
+    function restartSamePoem() {
+      if (currentPoemIndex === null) {
+        goBack();
+      } else if (currentPoemIndex === "custom") {
+        startCustomGame();
+      } else {
+        selectPoem(currentPoemIndex);
+      }
+    }
+  </script>
+</body>
+</html>

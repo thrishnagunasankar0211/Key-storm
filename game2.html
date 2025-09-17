@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Game2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url(images/images\ \(1\).jpg);
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #797575;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .quote {
+            font-size: 16px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: left;
+            line-height: 1.5;
+            min-height: 80px;
+        }
+
+        .quote span.correct {
+            color: green;
+            font-weight: bold;
+        }
+
+        .quote span.incorrect {
+            color: red;
+            text-decoration: underline;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #1976d2;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+            text-align: left;
+            font-weight: normal;
+        }
+
+        .finalResult {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="stats">
+            <div>⏱ Time: <span id="time">0</span>s</div>
+            <div>❌ Mistakes: <span id="mistakes">0</span></div>
+        </div>
+
+        <div class="quote" id="quoteDisplay">
+            Click "Start Test" to begin.
+        </div>
+
+        <input type="text" id="inputBox" placeholder="Type here when the test starts.." disabled />
+
+        <div>
+            <button id="startBtn">Start Test</button>
+            <button id="nextBtn">Try Next Quote</button>
+            <button id="completeBtn">Complete</button>
+        </div>
+
+        <div class="result" id="result"></div>
+        <div class="finalResult" id="finalResult"></div>
+    </div>
+
+    <script>
+        const quotes = [
+            "The first step to getting the things you want out of life is this: decide what you want.",
+            "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+            "Happiness depends upon ourselves.",
+            "Do what you can, with what you have, where you are.",
+            "Resources for Survival: It provides us with food, water, air, and shelter, which are vital for our existence. ",
+            "Natural Cycles: Nature regulates essential processes such as water cycles, oxygen production, and the purification of air and water. ",
+            "Inspiration and Well-being: The beauty and power of nature can inspire wonder, provide opportunities for recreation, and contribute to cultural development. "
+
+        ];
+
+        const quoteDisplay = document.getElementById("quoteDisplay");
+        const inputBox = document.getElementById("inputBox");
+        const startBtn = document.getElementById("startBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const completeBtn = document.getElementById("completeBtn");
+        const timeEl = document.getElementById("time");
+        const mistakesEl = document.getElementById("mistakes");
+        const resultEl = document.getElementById("result");
+        const finalResultEl = document.getElementById("finalResult");
+
+        let timer;
+        let time = 0;
+        let mistakes = 0;
+        let currentIndex = 0;
+        let currentQuoteIndex = 0;
+        let allResults = [];
+
+        function startGame() {
+            inputBox.value = "";
+            inputBox.disabled = false;
+            inputBox.focus();
+            resultEl.textContent = "";
+            finalResultEl.textContent = "";
+
+            mistakes = 0;
+            time = 0;
+            currentIndex = 0;
+            mistakesEl.textContent = mistakes;
+            timeEl.textContent = time;
+
+            renderQuote();
+
+            clearInterval(timer);
+            timer = setInterval(() => {
+                time++;
+                timeEl.textContent = time;
+            }, 1000);
+        }
+
+        function renderQuote() {
+            const quote = quotes[currentQuoteIndex];
+            let html = "";
+            for (let i = 0; i < quote.length; i++) {
+                if (i < currentIndex) {
+                    html += `<span class="correct">${quote[i]}</span>`;
+                } else {
+                    html += quote[i];
+                }
+            }
+            quoteDisplay.innerHTML = html;
+        }
+
+        function showResult(forceComplete = false) {
+            clearInterval(timer);
+            inputBox.disabled = true;
+
+            const quote = quotes[currentQuoteIndex];
+            const wordsTyped = inputBox.value.trim().split(/\s+/).length;
+            const totalWords = quote.split(" ").length;
+            const wpm = Math.round((wordsTyped / time) * 60);
+            const accuracy = Math.max(0, Math.round(((inputBox.value.length - mistakes) / quote.length) * 100));
+            allResults.push({ time, mistakes, wpm, accuracy });
+
+            resultEl.innerHTML = `✅ Quote ${currentQuoteIndex + 1} ${forceComplete ? "(Completed Early)" : "Finished"} 
+        <br>Time: ${time}s | Mistakes: ${mistakes} 
+        <br>Accuracy: ${accuracy}% | Speed: ${isNaN(wpm) ? 0 : wpm} WPM`;
+
+            if (currentQuoteIndex === quotes.length - 1 || forceComplete) {
+                showFinalResult();
+            }
+        }
+
+        function showFinalResult() {
+            let totalTime = 0, totalMistakes = 0, totalWPM = 0, totalAccuracy = 0;
+
+            allResults.forEach(r => {
+                totalTime += r.time;
+                totalMistakes += r.mistakes;
+                totalWPM += r.wpm;
+                totalAccuracy += r.accuracy;
+            });
+
+            const avgWPM = Math.round(totalWPM / allResults.length);
+            const avgAccuracy = Math.round(totalAccuracy / allResults.length);
+
+            finalResultEl.innerHTML = `🏆 Final Result:
+        <br>Total Time: ${totalTime}s 
+        <br>Total Mistakes: ${totalMistakes} 
+        <br>Average Accuracy: ${avgAccuracy}% 
+        <br>Average Speed: ${isNaN(avgWPM) ? 0 : avgWPM} WPM`;
+        }
+
+        inputBox.addEventListener("input", () => {
+            const quote = quotes[currentQuoteIndex];
+            if (inputBox.value[currentIndex] === quote[currentIndex]) {
+                currentIndex++;
+            } else {
+                mistakes++;
+                mistakesEl.textContent = mistakes;
+            }
+            renderQuote();
+
+            if (currentIndex >= quote.length) {
+                showResult();
+            }
+        });
+
+        startBtn.addEventListener("click", () => {
+            currentQuoteIndex = 0;
+            allResults = []; 
+            startGame();
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentQuoteIndex < quotes.length - 1) {
+                currentQuoteIndex++;
+                startGame();
+            } else {
+                finalResultEl.innerHTML = "🎉 All quotes completed! Click Start Test to restart.";
+            }
+        });
+
+        completeBtn.addEventListener("click", () => {
+            showResult(true); 
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Game3</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-image: url(images/images.jpg);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            background: linear-gradient(135deg, #ffe0eb, #ffb6c1);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 60%;
+            max-width: 600px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transform: scale(0.8);
+            transform-origin: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2.3rem;
+            color: #333;
+            text-shadow: 1px 1px 3px #ddd;
+        }
+
+        .poem-buttons button {
+            margin: 8px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            background: linear-gradient(135deg, #a36aff, #ff99ac);
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .poem-buttons button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #e25572, #ff7f95);
+        }
+
+        #poemTitle {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #d63384;
+        }
+
+        .quote-box {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff0f5;
+            color: #333;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            min-height: 100px;
+            white-space: pre-line;
+            border: 2px solid #ffc1d6;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            margin-top: 15px;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: 2px solid #ccc;
+            resize: none;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #ff6a88;
+            box-shadow: 0 0 8px rgba(255, 106, 136, 0.6);
+        }
+
+        .btn {
+            margin: 20px 10px 0;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f857a6, #ff5858);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #e04b94, #e04d4d);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 12px;
+            background: #ffe6f2;
+            color: #b30059;
+            border: 2px solid #ffb3d9;
+            display: inline-block;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📖 Poem Typing Game</h1>
+        <div class="poem-buttons">
+            <button onclick="startPoem(0)">Poem 1: Autumn</button>
+            <button onclick="startPoem(1)">Poem 2: Ocean</button>
+            <button onclick="startPoem(2)">Poem 3: Moonlight</button>
+            <button onclick="startPoem(3)">Poem 4: Journey</button>
+            <button onclick="startPoem(4)">Poem 5: Hope</button>
+        </div>
+
+        <h2 id="poemTitle"></h2>
+        <div id="quote" class="quote-box">✨ Select a poem to start typing...</div>
+
+        <textarea id="input" placeholder="Start typing here..." disabled></textarea>
+
+        <div>
+            <button class="btn btn-primary" id="finish" disabled>Finish</button>
+        </div>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        const poems = [
+            {
+                name: "Autumn",
+                lines: "Leaves fall gently,\nPainting streets in red and gold,\nWhispers in the breeze,\nStories quietly told."
+            },
+            {
+                name: "Ocean",
+                lines: "Waves crash on the shore,\nSecrets hidden in the deep,\nEndless blue horizon,\nDreams within its keep."
+            },
+            {
+                name: "Moonlight",
+                lines: "The moonlight glows bright,\nSilver dust across the skies,\nCalm embraces night,\nPeace within our eyes."
+            },
+            {
+                name: "Journey",
+                lines: "Steps upon the road,\nPaths unknown yet full of grace,\nEvery mile we take,\nBrings us to our place."
+            },
+            {
+                name: "Hope",
+                lines: "Hope is like the dawn,\nBreaking through the darkest night,\nGuiding us to rise,\nFilling hearts with light."
+            }
+        ];
+
+        const poemTitle = document.getElementById("poemTitle");
+        const quoteEl = document.getElementById("quote");
+        const inputEl = document.getElementById("input");
+        const finishBtn = document.getElementById("finish");
+        const resultEl = document.getElementById("result");
+
+        let currentPoem = null;
+        let startTime;
+
+        function startPoem(index) {
+            currentPoem = poems[index];
+            poemTitle.textContent = "✒️ " + currentPoem.name;
+            quoteEl.textContent = currentPoem.lines;
+            inputEl.value = "";
+            inputEl.disabled = false;
+            inputEl.focus();
+            finishBtn.disabled = false;
+            resultEl.textContent = "";
+            startTime = new Date().getTime();
+        }
+
+        finishBtn.addEventListener("click", () => {
+            if (!currentPoem) return;
+
+            const endTime = new Date().getTime();
+            const totalTime = (endTime - startTime) / 1000;
+
+            const typedText = inputEl.value.trim();
+            const correctChars = typedText.split("").filter((ch, i) => ch === currentPoem.lines.split("")[i]).length;
+            const accuracy = Math.round((correctChars / currentPoem.lines.length) * 100);
+
+            resultEl.innerHTML = `
+        ✅ Finished Poem: <b>${currentPoem.name}</b><br>
+        ⏱ Time: ${totalTime.toFixed(2)} seconds<br>
+        🎯 Accuracy: ${accuracy}%
+      `;
+
+            inputEl.disabled = true;
+            finishBtn.disabled = true;
+        });
+    </script>
+</body>
+
+</html>

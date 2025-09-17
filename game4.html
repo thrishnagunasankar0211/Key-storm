@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Game4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url(images/image1.jpg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .wrapper {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 600px;
+            max-width: 90%;
+            text-align: justify;
+        }
+
+        .content-box {
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 120px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .content-box span.correct {
+            color: green;
+        }
+
+        .content-box span.incorrect {
+            color: red;
+            text-decoration: underline;
+        }
+
+        .content-box span.active {
+            border-left: 2px solid #000;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .bottom p {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .bottom button {
+            background: #00a9b7;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .bottom button:hover {
+            background: #007f8b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="content-box" id="textBox"></div>
+        <textarea id="inputArea" rows="3" style="width:100%; margin-top:10px; font-size:16px;"
+            placeholder="Start typing here..."></textarea>
+        <div class="bottom">
+            <p>Time Left: <span id="time">60</span>s</p>
+            <p>Mistakes: <span id="mistakes">0</span></p>
+            <p>WPM: <span id="wpm">0</span></p>
+            <p>CPM: <span id="cpm">0</span></p>
+            <button onclick="resetGame()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const paragraphs = [
+            "The vision of an attempt becomes a lawny output. Dibbles are mis womens. The olden penalty reveals itself as a bustled field to those who look. Few can name a chalky force that isn't a primate literature .Conservation: It is our duty to protect and preserve nature for its continued ability to sustain life.Physical World: The natural world and physical universe.  ",
+            "However, they were lost without the gamy screen that composed their beret. Now here it is disputed that a step-uncle is a factory from the right perspective.One cannot separate paints from dreary windows. What we don't know for sure is whether.Inspiration and Well-being: The beauty and power of nature can inspire wonder, provide opportunities for recreation, and contribute to cultural development. ",
+            "Nature encompasses the entire physical world, from vast cosmic phenomena to the smallest life forms, creating an intricate and interconnected system of living and non-living elements that sustain life on Earth. It provides essential resources like food, water, and air, while also offering beauty and a sense of awe through its diverse landscapes and creatures",
+            "Physical World: The natural world and physical universe, including mountains, rivers, oceans, plants, animals, and the atmosphere. Interconnected System: A complex web of life and non - living things that are all linked together. Source of Life: Nature is the ultimate provider of all resources necessary for human survival and the planet's life. "
+    ];
+
+        const textBox = document.getElementById("textBox");
+        const inputArea = document.getElementById("inputArea");
+        const timeTag = document.getElementById("time");
+        const mistakesTag = document.getElementById("mistakes");
+        const wpmTag = document.getElementById("wpm");
+        const cpmTag = document.getElementById("cpm");
+
+        let timer, maxTime = 60, timeLeft = maxTime;
+        let charIndex = 0, mistakes = 0, isTyping = false;
+
+        function loadParagraph() {
+            const paragraph = paragraphs[Math.floor(Math.random() * paragraphs.length)];
+            textBox.innerHTML = "";
+            paragraph.split("").forEach(char => {
+                let span = document.createElement("span");
+                span.innerText = char;
+                textBox.appendChild(span);
+            });
+            textBox.querySelectorAll("span")[0].classList.add("active");
+        }
+
+        function initTyping() {
+            const characters = textBox.querySelectorAll("span");
+            let typedChar = inputArea.value.split("")[charIndex];
+
+            if (charIndex < characters.length && timeLeft > 0) {
+                if (!isTyping) {
+                    timer = setInterval(initTimer, 1000);
+                    isTyping = true;
+                }
+
+                if (typedChar == null) {
+                    if (charIndex > 0) {
+                        charIndex--;
+                        if (characters[charIndex].classList.contains("incorrect")) {
+                            mistakes--;
+                        }
+                        characters[charIndex].classList.remove("correct", "incorrect");
+                    }
+                } else {
+                    if (characters[charIndex].innerText === typedChar) {
+                        characters[charIndex].classList.add("correct");
+                    } else {
+                        characters[charIndex].classList.add("incorrect");
+                        mistakes++;
+                    }
+                    charIndex++;
+                }
+
+                characters.forEach(span => span.classList.remove("active"));
+                if (charIndex < characters.length) {
+                    characters[charIndex].classList.add("active");
+                }
+
+                mistakesTag.innerText = mistakes;
+                cpmTag.innerText = charIndex - mistakes;
+                let wpm = Math.round(((charIndex - mistakes) / 5) / ((maxTime - timeLeft) / 60));
+                wpmTag.innerText = (wpm < 0 || !wpm || wpm === Infinity) ? 0 : wpm;
+            } else {
+                clearInterval(timer);
+                inputArea.value = "";
+            }
+        }
+
+        function initTimer() {
+            if (timeLeft > 0) {
+                timeLeft--;
+                timeTag.innerText = timeLeft;
+            } else {
+                clearInterval(timer);
+            }
+        }
+
+        function resetGame() {
+            loadParagraph();
+            clearInterval(timer);
+            timeLeft = maxTime;
+            charIndex = mistakes = 0;
+            isTyping = false;
+            inputArea.value = "";
+            timeTag.innerText = timeLeft;
+            mistakesTag.innerText = mistakes;
+            wpmTag.innerText = 0;
+            cpmTag.innerText = 0;
+        }
+
+        inputArea.addEventListener("input", initTyping);
+        window.onload = resetGame;
+    </script>
+</body>
+
+</html>

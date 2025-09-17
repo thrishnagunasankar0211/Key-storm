@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regiter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .header {
+            background-color: #0aeeee;
+            width: full;
+            height: 90px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 38px;
+            list-style: none;
+            margin: 2;
+            padding-right: 10px;
+        }
+
+        .nav li a {
+            font-size: x-large;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bolder;
+            text-decoration: none;
+        }
+
+        .nav li a:hover {
+            background-color: rgb(241, 102, 3);
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+
+        .logo {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: white;
+            font-size: xx-large;
+            font-weight: bolder;
+            text-align: center;
+            margin-left: 5px;
+
+        }
+
+        .log {
+            padding-right: 600px;
+            margin-top: 0%;
+        }
+
+        .bg {
+            background-color: #06aaaa;
+            padding: 6px;
+            border-radius: 5px;
+            padding-right: 20px;
+            width: 25pxpx;
+            height: 60px;
+            margin-top: 0%;
+            margin-right: 6px;
+        }
+
+
+        .div {
+            background: transparent;
+            backdrop-filter: blur(20px);
+            height: 400px;
+            width: 300px;
+            border: 1px solid gray;
+            border-radius: 8px;
+            align-items: center;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url("images/img4.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        .formboxlogin {
+            width: 100%;
+            padding: 40px;
+        }
+
+        .formboxlogin h2 {
+            color: white;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .input-box {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            border-bottom: 2px solid wheat;
+            margin: 30px 0;
+        }
+
+        .input-box label {
+            position: absolute;
+            top: 50%;
+            left: 5px;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: antiquewhite;
+            font-weight: 500;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        .input-box input:focus~label,
+        .input-box input:valid~label {
+            top: -5px;
+            font-size: 0.85rem;
+            color: #ffd700;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            color: antiquewhite;
+            font-weight: 600;
+            padding: 0 35px 0 5px;
+        }
+
+        .input-box .icon {
+            position: absolute;
+            right: 8px;
+            font-size: 1rem;
+            color: white;
+            line-height: 57px;
+        }
+
+        .remember {
+            font-size: .9rem;
+            color: antiquewhite;
+            font-weight: 500;
+            margin: -15px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remember label input {
+            accent-color: blue;
+            margin-right: 3px;
+        }
+
+        .remember a {
+            color: aliceblue;
+            text-decoration: none;
+        }
+
+        .remember a:hover {
+            text-decoration: underline cornsilk;
+        }
+
+        .buton {
+            width: 100%;
+            height: 45px;
+            border: none;
+            outline: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: blue;
+            font-weight: 500;
+            background: white;
+        }
+
+        .buton a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-register {
+            font-size: .9rem;
+            color: aliceblue;
+            text-align: center;
+            font-weight: 500;
+            margin: 25px 0 10px;
+        }
+
+        .login-register a {
+            color: aliceblue;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-register a:hover {
+            text-decoration: underline;
+        }
+
+        .div .formboxlogin {
+            display: none;
+        }
+
+        h2 {
+            color: white;
+            font-weight: bolder;
+        }
+
+        .formbox {
+            display: none;
+        }
+
+        .formbox.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <h2 class="logo">type nova..</h2>
+            <img src="images/images10.png" width="80px" height="70px" class="log">
+            <div class="bg">
+                <nav class="nav lia">
+                    <ul>
+                        <li> <a href="index.html">Home</a></li>
+
+                        <li><a href="">about</a></li>
+
+                        <li><a href="">setting</a></li>
+
+                        <li><a href="">help</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </nav>
+    </header>
+ .div {
+            background: transparent;
+            backdrop-filter: blur(10px);
+            height: 300px;
+            width: 300px;
+            border: 1px solid gray;
+            border-radius: 8px;
+            align-items: center;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+        }
+
+        body {
+            background-image: url(images/gameroom.png);
+            background-size: cover;
+            box-shadow: 0cqw;
+            background-blend-mode: darken;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            margin: bottom 0;
+
+        }
+    <div class="forms">
+        <!-- Login Form -->
+        <div class="formbox" id="loginBox">
+            <h2>Login</h2>
+            <input type="text" placeholder="User name">
+            <input type="password" placeholder="Password">
+            <button>Login</button>
+            <p>Don’t have an account? <a href="#" id="registerLink">Register</a></p>
+        </div>
+
+        <!-- Register Form -->
+        <div class="formbox" id="registerBox">
+            <h2>Registration</h2>
+            <input type="text" placeholder="User name">
+            <input type="email" placeholder="E-mail">
+            <input type="password" placeholder="Password">
+            <button>Register</button>
+            <p>Do you have an account? <a href="#" id="loginLink">Login</a></p>
+        </div>
+        </div>
+
+        <script>
+            const loginBox = document.getElementById("loginBox");
+            const registerBox = document.getElementById("registerBox");
+            const loginLink = document.getElementById("loginLink");
+            const registerLink = document.getElementById("registerLink");
+
+            // show login by default
+            loginBox.classList.add("active");
+
+            registerLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                loginBox.classList.remove("active");
+                registerBox.classList.add("active");
+            });
+
+            loginLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                registerBox.classList.remove("active");
+                loginBox.classList.add("active");
+            });
+        </script>
+
+        </div>
+
+
+</body>
+Objective – Type the given words correctly to score points.
+
+How to Play – Start typing letters/words shown on the screen.
+
+Mistakes – Wrong letters turn red or won’t count; correct them to continue.
+
+Winning & Losing – Win by finishing all words. Lose if time runs out or too many errors are made.
+
+Home Row Keys – Keep fingers on ASDF JKL; when not typing.
+
+Use All Fingers – Each finger has specific keys; don’t just “hunt and peck.”
+
+Accuracy First – Focus on correct typing; speed improves with practice.
+
+Posture – Sit straight, relax your wrists, and keep eyes on the screen.
+
+Levels/Difficulty – Words may get longer or faster at higher levels.
+
+High Scores – Scores depend on both speed and accuracy.
